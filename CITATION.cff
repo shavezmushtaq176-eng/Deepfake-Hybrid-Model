@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Hybrid Digital Forensic Framework for Multimodal Deepfake Detection"
+message: "If you use this software, please cite the accompanying paper."
+authors:
+  - family-names: Qureshi
+    given-names: Shavez Mushtaq
+  - family-names: Saeed
+    given-names: Atif
+  - family-names: Ahmad
+    given-names: Farooq
+  - family-names: Al Ghamdi
+    given-names: Mohammed A.
+  - family-names: Alsolbi
+    given-names: Idrees Nasser
+version: 1.0.0
+license: MIT

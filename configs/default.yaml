@@ -1,0 +1,43 @@
+# Experiment configuration. Values here MUST match what you actually run and what
+# the manuscript reports. If you change one, change the other.
+seed: 42
+runs:
+  n_independent: 5
+  seeds: [42, 43, 44, 45, 46]
+video:
+  img_size: [224, 224]
+  ela_quality: 90
+  target_fps: 30
+  clip_len: 5
+  backbone: vit_b16
+audio:
+  sample_rate: 16000
+  n_mfcc: 13
+  window_ms: 25
+  hop_ms: 10
+  clip_seconds: 3
+  backbone: cnn_lstm        # set to wav2vec2 for the Table 19 comparison
+  # NOTE: name the ASVspoof edition you ACTUALLY use and match the paper exactly.
+  asvspoof_edition: "REPLACE_ME (e.g. 2019_LA or 5)"
+training:
+  optimizer: adam
+  learning_rate: 1.0e-4
+  batch_size: 32
+  epochs: 20
+  early_stopping_patience: 5
+split:
+  train: 0.70
+  val: 0.20
+  test: 0.10
+  subject_level_separation: true   # implement a speaker/identity-disjoint split
+fusion:
+  # OVERRIDDEN by calibrate_thresholds on your validation data. Report computed values.
+  high_confidence: 0.95
+  joint_evidence: 0.6
+  genuine: 0.1
+  calibration: {max_fpr: 0.02, max_fnr: 0.02}
+augmentation:
+  video: {random_resized_crop_scale: [0.8, 1.0], horizontal_flip_p: 0.5,
+          brightness_contrast_jitter: 0.10, jpeg_quality_range: [55, 95]}
+  audio: {gaussian_noise_snr_db: 20, time_shift_ms: 100, time_stretch: 0.05}
+statistics: {n_bootstrap: 1000, ci_alpha: 0.05}
